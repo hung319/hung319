@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIX 🌸 — onii-chan wa oshimai!</title>
+<meta name="description" content="Trang cá nhân của SIX — dev, anime và mấy thứ lặt vặt. Theme lấy cảm hứng từ Mahiro Oyama (Onimai).">
+<link rel="canonical" href="https://hung319.is-a.dev/">
+<meta name="theme-color" content="#fff8fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#241a33" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="SIX">
+<meta property="og:title" content="SIX 🌸 — onii-chan wa oshimai!">
+<meta property="og:description" content="Dev, anime và mấy thứ lặt vặt. Theme lấy cảm hứng từ Mahiro Oyama (Onimai).">
+<meta property="og:url" content="https://hung319.is-a.dev/">
+<meta property="og:image" content="https://hung319.is-a.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SIX 🌸 — onii-chan wa oshimai!">
+<meta name="twitter:description" content="Dev, anime và mấy thứ lặt vặt. Theme lấy cảm hứng từ Mahiro Oyama (Onimai).">
+<meta name="twitter:image" content="https://hung319.is-a.dev/og.png">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="six.webp">
+
+<script>
+    // Chạy sớm để không bị nháy trắng khi vào ban đêm.
+    (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+            var saved = localStorage.getItem('theme');
+            var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+            d.setAttribute('data-theme', dark ? 'dark' : 'light');
+        } catch (e) {
+            d.setAttribute('data-theme', 'light');
+        }
+    })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "SIX",
+  "alternateName": "hung319",
+  "url": "https://hung319.is-a.dev/",
+  "image": "https://hung319.is-a.dev/og.png",
+  "knowsAbout": ["Software development", "Anime", "CloudStream extensions", "Linux"]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.css">
+<style>
+    :root {
+        --pink: #ff9ec4;
+        --pink-deep: #f2679b;
+        --lav: #c9b4ff;
+        --sky: #9fd4ff;
+        --ink: #4b3a52;
+        --ink-body: #5d4c66;
+        --ink-soft: #7d6c86;
+        --plum: #8a4f74;
+        --line: rgba(242, 103, 155, .18);
+        --radius: 24px;
+        --shadow: 0 14px 28px -20px rgba(150, 90, 130, .55);
+
+        --glow-1: #ffe3f1;
+        --glow-2: #e5edff;
+        --glow-3: #e8fff4;
+        --bg-a: #fff8fc;
+        --bg-b: #fdf3ff;
+        --bg-c: #f2f8ff;
+        --card-bg: rgba(255, 255, 255, .68);
+        --card-solid: rgba(255, 255, 255, .86);
+        --card-border: rgba(255, 255, 255, .9);
+        --inner-bg: rgba(255, 255, 255, .7);
+        --row-bg: rgba(255, 255, 255, .62);
+        --chip-a: #fff;
+        --chip-b: #fff4fa;
+        --btn-a: #fff;
+        --btn-b: #ffeef6;
+    }
+
+    html[data-theme="dark"] {
+        --ink: #f2e9f8;
+        --ink-body: #ddd0e8;
+        --ink-soft: #b3a1c4;
+        --plum: #f0a9cd;
+        --line: rgba(255, 158, 196, .22);
+        --shadow: 0 14px 30px -20px rgba(0, 0, 0, .8);
+
+        --glow-1: #4a2358;
+        --glow-2: #1d2e58;
+        --glow-3: #123a34;
+        --bg-a: #241a33;
+        --bg-b: #1b1529;
+        --bg-c: #141d2b;
+        --card-bg: rgba(40, 31, 56, .7);
+        --card-solid: rgba(38, 29, 52, .9);
+        --card-border: rgba(255, 255, 255, .1);
+        --inner-bg: rgba(255, 255, 255, .05);
+        --row-bg: rgba(255, 255, 255, .045);
+        --chip-a: rgba(255, 255, 255, .07);
+        --chip-b: rgba(255, 158, 196, .07);
+        --btn-a: rgba(255, 255, 255, .08);
+        --btn-b: rgba(255, 158, 196, .1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+        background-color: var(--bg-b);
+        min-height: 100%;
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        font-weight: 400;
+        line-height: 1.65;
+        color: var(--ink);
+        min-height: 100vh;
+        background-color: var(--bg-b);
+        transition: color .3s ease, background-color .3s ease;
+    }
+
+    /* Nền gradient nằm ở layer cố định riêng: tách khỏi nội dung nên cuộn không phải vẽ lại */
+    .bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background:
+            radial-gradient(1100px 620px at 12% -8%, var(--glow-1) 0%, rgba(255, 255, 255, 0) 60%),
+            radial-gradient(900px 560px at 92% 4%, var(--glow-2) 0%, rgba(255, 255, 255, 0) 62%),
+            radial-gradient(760px 520px at 50% 108%, var(--glow-3) 0%, rgba(255, 255, 255, 0) 65%),
+            linear-gradient(160deg, var(--bg-a) 0%, var(--bg-b) 45%, var(--bg-c) 100%);
+    }
+
+    /* ---------- Cánh hoa rơi ---------- */
+    .petals {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 1;
+    }
+    .petals span {
+        position: absolute;
+        top: -10vh;
+        left: var(--x);
+        font-size: var(--s);
+        opacity: .38;
+        will-change: transform;
+        animation: fall var(--d) linear infinite;
+        animation-delay: var(--delay);
+    }
+    @keyframes fall {
+        from { transform: translate3d(0, -12vh, 0) rotate(0deg); }
+        to   { transform: translate3d(4vw, 114vh, 0) rotate(330deg); }
+    }
+
+    /* ---------- Khung trang ---------- */
+    .wrap {
+        position: relative;
+        z-index: 2;
+        max-width: 840px;
+        margin: 0 auto;
+        padding: 28px 18px 8px;
+    }
+
+    .card {
+        position: relative;
+        overflow: hidden;
+        background: var(--card-solid);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 24px;
+        margin-bottom: 18px;
+    }
+    /* Kính mờ chỉ bật trên màn hình rộng có chuột: backdrop-filter là thứ tốn nhất khi cuộn */
+    @media (min-width: 900px) and (hover: hover) {
+        .card {
+            background: var(--card-bg);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+    }
+
+    .card::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--pink), var(--lav), var(--sky), #ffe6a7);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero { text-align: center; padding-top: 32px; }
+
+    .avatar-ring {
+        width: 148px;
+        height: 148px;
+        margin: 0 auto 16px;
+        padding: 5px;
+        border-radius: 50%;
+        background: conic-gradient(from 140deg, #ffb3d1, var(--lav), var(--sky), #ffe6a7, #ffb3d1);
+        box-shadow: 0 14px 30px -16px rgba(242, 103, 155, .9);
+        transition: transform .35s ease;
+    }
+    .avatar-ring:hover { transform: scale(1.04) rotate(-2deg); }
+    .avatar-ring img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #fff;
+    }
+
+    .name {
+        font-family: 'Baloo 2', cursive;
+        font-weight: 700;
+        font-size: clamp(2rem, 7vw, 2.75rem);
+        line-height: 1.15;
+        margin: 0;
+        letter-spacing: .5px;
+        background: linear-gradient(100deg, #f2679b, #a77bff 55%, #4aa8ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+    }
+    html[data-theme="dark"] .name {
+        background: linear-gradient(100deg, #ffb3d1, #c9b4ff 55%, #8fc8ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+
+    .kana {
+        margin: 4px 0 0;
+        font-size: .78rem;
+        letter-spacing: .34em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+    }
+    .quote {
+        max-width: 36ch;
+        margin: 16px auto 0;
+        font-style: italic;
+        font-weight: 300;
+        color: #6b5a74;
+    }
+    .quote::before { content: "\300C"; color: var(--pink-deep); margin-right: 2px; }
+    .quote::after  { content: "\300D"; color: var(--pink-deep); margin-left: 2px; }
+
+    #audio-player {
+        max-width: 400px;
+        margin: 22px auto 0;
+    }
+
+    /* Plyr pastel */
+    .plyr {
+        --plyr-color-main: var(--pink-deep);
+        --plyr-audio-controls-background: var(--chip-a);
+        --plyr-audio-control-color: var(--plum);
+        --plyr-audio-control-color-hover: #fff;
+        border-radius: 999px;
+        box-shadow: 0 8px 20px -16px rgba(150, 90, 130, .9);
+        border: 1px solid var(--line);
+    }
+
+    /* ---------- Tiêu đề section ---------- */
+    .sec-title {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 16px;
+        font-family: 'Baloo 2', cursive;
+        font-weight: 600;
+        font-size: 1.2rem;
+        color: var(--plum);
+    }
+    .sec-title .mark { font-size: 1rem; }
+    .sec-title .badge {
+        margin-left: auto;
+        font-family: 'Inter', sans-serif;
+        font-size: .6rem;
+        font-weight: 600;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: #c2457a;
+        background: rgba(242, 103, 155, .1);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 3px 9px;
+    }
+
+    /* ---------- Thẻ nhân vật ---------- */
+    .sheet {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 8px;
+        margin: 0;
+    }
+    .sheet > div {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px 12px;
+        border-radius: 14px;
+        background: var(--inner-bg);
+        border: 1px dashed var(--line);
+    }
+    .sheet dt {
+        font-size: .7rem;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        white-space: nowrap;
+    }
+    .sheet dd {
+        margin: 0;
+        font-size: .9rem;
+        font-weight: 600;
+        text-align: right;
+        color: var(--ink);
+    }
+    .note {
+        margin: 14px 0 0;
+        font-size: .78rem;
+        font-weight: 300;
+        color: var(--ink-soft);
+        border-left: 2px solid var(--pink);
+        padding-left: 10px;
+    }
+
+    /* ---------- Chips ---------- */
+    .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .chips li {
+        font-size: .84rem;
+        padding: 6px 13px;
+        border-radius: 999px;
+        color: var(--plum);
+        background: linear-gradient(180deg, var(--chip-a), var(--chip-b));
+        border: 1px solid var(--line);
+    }
+
+    /* ---------- Danh sách dòng ---------- */
+    .rows {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 10px;
+    }
+    .rows li {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: var(--row-bg);
+        border: 1px solid var(--line);
+        font-size: .92rem;
+        font-weight: 300;
+    }
+    .rows .ico { font-size: 1.05rem; line-height: 1.4; }
+    .rows b { font-weight: 600; }
+
+    /* ---------- Nguồn ---------- */
+    .sources {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .sources a {
+        display: inline-block;
+        font-size: .8rem;
+        padding: 7px 13px;
+        border-radius: 999px;
+        text-decoration: none;
+        color: var(--plum);
+        background: var(--chip-a);
+        border: 1px solid var(--line);
+        transition: background .2s ease, color .2s ease;
+    }
+    .sources a:hover { background: var(--pink-deep); color: #fff; }
+
+    .src-label {
+        margin: 20px 0 9px;
+        font-size: .64rem;
+        font-weight: 600;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+        position: relative;
+        z-index: 2;
+        max-width: 840px;
+        margin: 0 auto;
+        padding: 6px 18px 34px;
+        text-align: center;
+        font-size: .78rem;
+        font-weight: 300;
+        color: var(--ink-soft);
+    }
+
+    a { color: #c2457a; }
+
+    /* ---------- Nút đổi theme ---------- */
+    .theme-toggle {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        z-index: 4;
+        width: 40px;
+        height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        cursor: pointer;
+        color: var(--plum);
+        background: var(--btn-a);
+        border: 1px solid var(--line);
+        transition: transform .25s ease, background .25s ease;
+    }
+    .theme-toggle:hover { transform: rotate(18deg) scale(1.06); }
+    .theme-toggle svg { width: 20px; height: 20px; }
+    .theme-toggle .icon-sun { display: none; }
+    html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    /* ---------- Thanh tiến trình đọc ---------- */
+    .progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 100%;
+        z-index: 60;
+        background: linear-gradient(90deg, var(--pink), var(--lav), var(--sky));
+        box-shadow: 0 0 12px rgba(242, 103, 155, .5);
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        will-change: transform;
+    }
+
+    /* ---------- Hiệu ứng xuất hiện ---------- */
+    .js .card {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity .7s ease, transform .7s ease;
+    }
+    .js .card.in { opacity: 1; transform: none; }
+
+    .about-text {
+        margin: 0;
+        font-weight: 300;
+        color: var(--ink-body);
+    }
+
+    /* ---------- Badge A05 ---------- */
+    .warn-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 20px auto 0;
+        padding: 7px 15px;
+        font-size: .78rem;
+        font-weight: 500;
+        letter-spacing: .01em;
+        color: #7a4a12;
+        background: linear-gradient(180deg, #fff7e6, #ffeccd);
+        border: 1px solid rgba(214, 138, 20, .35);
+        border-radius: 999px;
+        box-shadow: 0 8px 18px -14px rgba(214, 138, 20, .9);
+    }
+    html[data-theme="dark"] .warn-badge {
+        color: #ffd9a0;
+        background: linear-gradient(180deg, rgba(255, 196, 92, .14), rgba(255, 168, 38, .1));
+        border-color: rgba(255, 196, 92, .3);
+    }
+    .warn-badge svg {
+        width: 15px;
+        height: 15px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        animation: aim 2.6s ease-in-out infinite;
+    }
+    @keyframes aim {
+        0%, 100% { opacity: .95; transform: scale(1); }
+        50%      { opacity: .55; transform: scale(.88); }
+    }
+
+    /* ---------- Anime yêu thích ---------- */
+    .faves {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .fav {
+        position: relative;
+        display: flex;
+        gap: 13px;
+        align-items: stretch;
+        padding: 14px 14px 13px 18px;
+        border-radius: 18px;
+        background: var(--inner-bg);
+        background: linear-gradient(155deg,
+            color-mix(in srgb, var(--accent, var(--pink)) 13%, var(--inner-bg)) 0%,
+            var(--inner-bg) 58%);
+        border: 1px solid var(--line);
+        border-color: color-mix(in srgb, var(--accent, var(--pink)) 24%, var(--line));
+        transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .fav::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 14px;
+        bottom: 14px;
+        width: 3px;
+        border-radius: 3px;
+        background: linear-gradient(180deg, var(--accent, var(--pink)), var(--accent2, var(--accent, var(--pink))));
+    }
+    .fav:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 28px -20px color-mix(in srgb, var(--accent, var(--pink)) 70%, rgba(60, 30, 60, .5));
+    }
+
+    .fav-body { flex: 1; min-width: 0; }
+
+    .fav-art {
+        order: 2;
+        flex: 0 0 auto;
+        width: 86px;
+        align-self: stretch;
+        min-height: 108px;
+        object-fit: cover;
+        object-position: top center;
+        border-radius: 13px;
+        background: color-mix(in srgb, var(--accent, var(--pink)) 10%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent, var(--pink)) 26%, transparent);
+    }
+
+    .fav-series {
+        margin: 0 0 4px;
+        font-size: .66rem;
+        font-weight: 600;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+    }
+    .fav-name {
+        margin: 0;
+        font-family: 'Baloo 2', cursive;
+        font-weight: 600;
+        font-size: 1.08rem;
+        line-height: 1.3;
+        color: var(--ink);
+    }
+    .fav-jp {
+        display: block;
+        font-family: 'Inter', sans-serif;
+        font-size: .68rem;
+        font-weight: 400;
+        letter-spacing: .06em;
+        color: var(--ink-soft);
+    }
+    .fav-note {
+        margin: 9px 0 10px;
+        font-size: .86rem;
+        font-weight: 300;
+        color: var(--ink-body);
+    }
+    .fav-foot {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .fav-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .fav-meta li {
+        font-size: .7rem;
+        padding: 3px 9px;
+        border-radius: 999px;
+        color: var(--ink-soft);
+        background: color-mix(in srgb, var(--accent, var(--pink)) 8%, var(--chip-a));
+        border: 1px solid color-mix(in srgb, var(--accent, var(--pink)) 20%, var(--line));
+    }
+    .fav-link {
+        font-size: .68rem;
+        padding: 3px 10px;
+        border-radius: 999px;
+        text-decoration: none;
+        color: var(--ink-soft);
+        background: color-mix(in srgb, var(--accent, var(--pink)) 6%, transparent);
+        border: 1px dashed color-mix(in srgb, var(--accent, var(--pink)) 35%, var(--line));
+        transition: color .2s ease, border-color .2s ease;
+    }
+    .fav-link:hover {
+        color: var(--plum);
+        border-color: var(--accent, var(--pink));
+    }
+
+    @media (max-width: 719px) {
+        /* mobile: ảnh thành banner trên đầu card, chữ chạy full chiều ngang */
+        .fav {
+            flex-direction: column;
+            gap: 11px;
+            padding: 12px 14px 13px 18px;
+        }
+        .fav-art {
+            order: -1;
+            width: 100%;
+            height: 160px;
+            min-height: 0;
+            object-position: var(--pos, 50% 12%);
+            border-radius: 12px;
+        }
+        .fav-note { margin: 8px 0 10px; }
+    }
+
+    @media (min-width: 720px) {
+        .faves { grid-template-columns: 1fr 1fr; }
+        /* card lẻ cuối cùng chiếm trọn hàng cho khỏi trống */
+        .faves > .fav:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    }
+
+    a:focus-visible,
+    .theme-toggle:focus-visible {
+        outline: 2px solid var(--pink-deep);
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .petals { display: none; }
+        .avatar-ring, .sources a, .theme-toggle { transition: none; }
+        .js .card { opacity: 1; transform: none; transition: none; }
+    }
+</style>
+</head>
+<body>
+    <div class="bg" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"></div>
+    <div class="petals" aria-hidden="true">
+        <span style="--x:8%;  --s:15px; --d:21s; --delay:0s;">🌸</span>
+        <span style="--x:27%; --s:11px; --d:27s; --delay:6s;">🌸</span>
+        <span style="--x:48%; --s:18px; --d:23s; --delay:11s;">🌸</span>
+        <span style="--x:68%; --s:12px; --d:29s; --delay:3s;">🌸</span>
+        <span style="--x:88%; --s:16px; --d:25s; --delay:14s;">🌸</span>
+    </div>
+
+    <main class="wrap">
+        <!-- ===== Header ===== -->
+        <header class="card hero">
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Đổi giao diện sáng/tối" title="Sáng / Tối">
+                <svg class="icon-moon" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A8.5 8.5 0 1111.2 3a6.5 6.5 0 009.8 9.8z"/></svg>
+                <svg class="icon-sun" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+            </button>
+            <div class="avatar-ring">
+                <img src="six.webp" alt="Ảnh đại diện của SIX" width="148" height="148" decoding="async">
+            </div>
+            <h1 class="name">SIX</h1>
+            <p class="kana">まひろモード · @hung319</p>
+            <p class="quote">Anh trai thế là… hết cứu rồi.</p>
+
+            <div id="audio-player">
+                <audio id="player" controls preload="metadata">
+                    <source src="music.mp3" type="audio/mpeg">
+                    Trình duyệt của onii-chan không hỗ trợ phần tử âm thanh này.
+                </audio>
+            </div>
+
+
+            <p class="warn-badge" title="Tự khai đấy — ai đọc được thì đừng mách">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="7.2"/>
+                    <path d="M12 1.6v4M12 18.4v4M1.6 12h4M18.4 12h4"/>
+                    <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
+                </svg>
+                A05
+            </p>
+        </header>
+
+        <!-- ===== Thẻ nhân vật ===== -->
+        <section class="card">
+            <h2 class="sec-title"><span class="mark">🌸</span> Thẻ nhân vật <span class="badge">Mahiro Oyama</span></h2>
+            <dl class="sheet">
+                <div><dt>Tên</dt><dd>緒山 真尋 · Mahiro Oyama</dd></div>
+                <div><dt>Sinh nhật</dt><dd>6 tháng 3</dd></div>
+                <div><dt>Tuổi (thật)</dt><dd>22</dd></div>
+                <div><dt>Ngoại hình</dt><dd>14 · 144 cm · 38 kg</dd></div>
+                <div><dt>Nhóm máu</dt><dd>O</dd></div>
+                <div><dt>Màu tóc</dt><dd>Xám hồng</dd></div>
+                <div><dt>Nghề nghiệp</dt><dd>Học sinh lớp 2-B<br>“Bảo vệ nhà tự phong”</dd></div>
+                <div><dt>Món khoái khẩu</dt><dd>Thịt · chuối</dd></div>
+                <div><dt>Biệt danh</dt><dd>Mahiron</dd></div>
+                <div><dt>Seiyuu</dt><dd>Marika Kōno</dd></div>
+                <div><dt>Gia đình</dt><dd>Mihari (em gái) · Matsuri (mẹ)</dd></div>
+                <div><dt>Bạn thân</dt><dd>Momiji · Asahi · Miyo · Nayuta · Kaede</dd></div>
+            </dl>
+            <p class="note">Đây là thẻ nhân vật của bộ truyện — mình chỉ mượn làm chủ đề trang, không phải thông tin thật của mình.</p>
+        </section>
+
+        <!-- ===== Giới thiệu ===== -->
+        <section class="card">
+            <h2 class="sec-title"><span class="mark">💻</span> Về mình</h2>
+            <p class="about-text">
+                Mình là SIX — dev nghiệp dư nhưng yêu nghề, thích code, anime và phim ảnh.
+                Ngày thường ngồi viết mấy extension nhỏ, cài Linux trên điện thoại rồi tự làm khổ mình bằng PRoot.
+                Ngoài đời thì khá giống Mahiro ở khoản thích ở nhà — chỉ khác là không có em gái nào biến mình thành
+                học sinh cấp 2 hết.
+            </p>
+        </section>
+
+        <!-- ===== Sở thích ===== -->
+        <section class="card">
+            <h2 class="sec-title"><span class="mark">❤️</span> Sở thích</h2>
+            <ul class="chips">
+                <li>Code</li>
+                <li>Anime</li>
+                <li>Manga</li>
+                <li>Phim ảnh</li>
+                <li>Linux &amp; terminal</li>
+                <li>Nhạc Nhật · Vocaloid</li>
+                <li>Slice of life</li>
+                <li>Nằm nhà nghe nhạc</li>
+            </ul>
+        </section>
+
+        <!-- ===== Anime yêu thích ===== -->
+        <section class="card">
+            <h2 class="sec-title"><span class="mark">📺</span> Anime yêu thích <span class="badge">5 nhân vật</span></h2>
+            <div class="faves">
+                <article class="fav" style="--accent:#9fb0c4;--accent2:#b39ddb;--pos:50% 6%">
+                    <div class="fav-body">
+                        <p class="fav-series" title="Uma Musume: Pretty Derby / Cinderella Gray">Uma Musume</p>
+                        <h3 class="fav-name">Oguri Cap <span class="fav-jp">オグリキャップ</span></h3>
+                        <p class="fav-note">Cô ngựa từ Kasamatsu, ăn bao nhiêu cũng hết, chạy thì không ai cản. Kiểu im lặng cả trận rồi bứt tốc — xem lại mấy lần vẫn nổi da gà.</p>
+                        <div class="fav-foot">
+                            <ul class="fav-meta"><li>27/3</li><li>167 cm</li><li>Tomoyo Takayanagi</li></ul>
+                            <a class="fav-link" href="https://umamusume.fandom.com/wiki/Oguri_Cap" target="_blank" rel="noopener noreferrer">wiki &#8599;</a>
+                        </div>
+                    </div>
+                    <img class="fav-art" src="img/oguri.webp?v=3" alt="Oguri Cap" width="86" height="150" loading="lazy" decoding="async">
+                </article>
+                <article class="fav" style="--accent:#b39ddb;--accent2:#7fc4f0;--pos:50% 26%">
+                    <div class="fav-body">
+                        <p class="fav-series" title="You-Zitsu: Classroom of the Elite">You-Zitsu</p>
+                        <h3 class="fav-name">Arisu Sakayanagi <span class="fav-jp">坂柳 有栖</span></h3>
+                        <p class="fav-note">Thiên tài cờ vua chống gậy, cười rất nhẹ mà câu nào cũng đau. Cầm Class A bằng mấy nước đi trước khi đối thủ kịp ngồi xuống.</p>
+                        <div class="fav-foot">
+                            <ul class="fav-meta"><li>12/3</li><li>150 cm</li><li>Rina Hidaka</li></ul>
+                            <a class="fav-link" href="https://you-zitsu.fandom.com/wiki/Arisu_Sakayanagi" target="_blank" rel="noopener noreferrer">wiki &#8599;</a>
+                        </div>
+                    </div>
+                    <img class="fav-art" src="img/arisu.webp?v=3" alt="Arisu Sakayanagi" width="86" height="150" loading="lazy" decoding="async">
+                </article>
+                <article class="fav" style="--accent:#7fc4f0;--accent2:#6fa8dc;--pos:50% 10%">
+                    <div class="fav-body">
+                        <p class="fav-series" title="Re:Zero kara Hajimeru Isekai Seikatsu">Re:Zero</p>
+                        <h3 class="fav-name">Rem <span class="fav-jp">レム</span></h3>
+                        <p class="fav-note">Hầu gái tóc xanh, một mình gánh cả arc. Câu “bắt đầu lại từ con số 0” là thứ mình không quên được.</p>
+                        <div class="fav-foot">
+                            <ul class="fav-meta"><li>2/2</li><li>154 cm</li><li>Minase Inori</li></ul>
+                            <a class="fav-link" href="https://rezero.fandom.com/wiki/Rem" target="_blank" rel="noopener noreferrer">wiki &#8599;</a>
+                        </div>
+                    </div>
+                    <img class="fav-art" src="img/rem.webp?v=3" alt="Rem" width="86" height="150" loading="lazy" decoding="async">
+                </article>
+                <article class="fav" style="--accent:#6fa8dc;--accent2:#d98a7a;--pos:50% 12%">
+                    <div class="fav-body">
+                        <p class="fav-series" title="Mushoku Tensei: Jobless Reincarnation">Mushoku Tensei</p>
+                        <h3 class="fav-name">Roxy Migurdia <span class="fav-jp">ロキシー・ミグルディア</span></h3>
+                        <p class="fav-note">Gia sư của Rudeus, pháp sư nước cấp Water King. Người tộc Migurd nên 37 tuổi vẫn trông như học sinh — ghen tị thật sự.</p>
+                        <div class="fav-foot">
+                            <ul class="fav-meta"><li>Tộc Migurd</li><li>Water King</li><li>Konomi Kohara</li></ul>
+                            <a class="fav-link" href="https://mushokutensei.fandom.com/vi/wiki/Roxy_Migurdia" target="_blank" rel="noopener noreferrer">wiki &#8599;</a>
+                        </div>
+                    </div>
+                    <img class="fav-art" src="img/roxy.webp?v=3" alt="Roxy Migurdia" width="86" height="150" loading="lazy" decoding="async">
+                </article>
+                <article class="fav" style="--accent:#d98a7a;--accent2:#9fb0c4;--pos:50% 12%">
+                    <div class="fav-body">
+                        <p class="fav-series" title="Mushoku Tensei: Jobless Reincarnation">Mushoku Tensei</p>
+                        <h3 class="fav-name">Aisha Greyrat <span class="fav-jp">アイシャ・グレイレット</span></h3>
+                        <p class="fav-note">Con gái Paul và Lilia, em cùng cha khác mẹ của Rudeus. Làm hầu gái mà quản luôn công ty lính đánh thuê — nhân vật phụ nhưng đất diễn không phụ.</p>
+                        <div class="fav-foot">
+                            <ul class="fav-meta"><li>Tóc nâu đỏ</li><li>Hầu gái</li><li>Yūki Takada</li></ul>
+                            <a class="fav-link" href="https://mushokutensei.fandom.com/vi/wiki/Aisha_Greyrat" target="_blank" rel="noopener noreferrer">wiki &#8599;</a>
+                        </div>
+                    </div>
+                    <img class="fav-art" src="img/aisha.webp?v=3" alt="Aisha Greyrat" width="86" height="150" loading="lazy" decoding="async">
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== Đang làm ===== -->
+        <section class="card">
+            <h2 class="sec-title"><span class="mark">🛠️</span> Đang làm</h2>
+            <ul class="rows">
+                <li><span class="ico">📦</span><span><b>Extension cho CloudStream</b> — viết thêm nguồn phim, sửa những cái cũ đã “hết cứu”.</span></li>
+                <li><span class="ico">📖</span><span><b>Vọc mấy thứ linh tinh</b> — honing được gì hay thì ghi lại, hỏng thì lặng lẽ xoá.</span></li>
+                <li><span class="ico">🌸</span><span><b>Xem lại Onimai</b> — vì một tập hai mươi phút mà trị liệu được cả tuần.</span></li>
+            </ul>
+        </section>
+
+        <!-- ===== Nguồn ===== -->
+        <section class="card">
+            <h2 class="sec-title"><span class="mark">📚</span> Tham khảo</h2>
+            <ul class="sources">
+                <li><a href="https://en.wikipedia.org/wiki/Onimai" target="_blank" rel="noopener noreferrer">Wikipedia · Onimai</a></li>
+                <li><a href="https://oniichan-wa-oshimai.fandom.com/wiki/Mahiro_Oyama" target="_blank" rel="noopener noreferrer">Onimai Wiki</a></li>
+                <li><a href="https://yuripedia.fandom.com/wiki/Mahiro_Oyama" target="_blank" rel="noopener noreferrer">Yuripedia</a></li>
+                <li><a href="https://hero.fandom.com/wiki/Mahiro_Oyama" target="_blank" rel="noopener noreferrer">Heroes Wiki</a></li>
+                <li><a href="https://saimoe.miraheze.org/wiki/Mahiro_Oyama" target="_blank" rel="noopener noreferrer">Saimoe Wiki</a></li>
+            </ul>
+
+            <p class="src-label">Nhân vật anime</p>
+            <ul class="sources">
+                <li><a href="https://umamusume.fandom.com/wiki/Oguri_Cap" target="_blank" rel="noopener noreferrer">Oguri Cap</a></li>
+                <li><a href="https://umamusu.wiki/Oguri_Cap" target="_blank" rel="noopener noreferrer">umamusu.wiki</a></li>
+                <li><a href="https://you-zitsu.fandom.com/wiki/Arisu_Sakayanagi" target="_blank" rel="noopener noreferrer">Sakayanagi Arisu</a></li>
+                <li><a href="https://rezero.fandom.com/wiki/Rem" target="_blank" rel="noopener noreferrer">Rem</a></li>
+                <li><a href="https://mushokutensei.fandom.com/wiki/Roxy_Migurdia_Greyrat" target="_blank" rel="noopener noreferrer">Roxy</a></li>
+                <li><a href="https://mushokutensei.fandom.com/vi/wiki/Roxy_Migurdia" target="_blank" rel="noopener noreferrer">Roxy (VI)</a></li>
+                <li><a href="https://mushokutensei.fandom.com/wiki/Aisha_Greyrat" target="_blank" rel="noopener noreferrer">Aisha</a></li>
+                <li><a href="https://mushokutensei.fandom.com/vi/wiki/Aisha_Greyrat" target="_blank" rel="noopener noreferrer">Aisha (VI)</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p style="margin:0;">&copy; 2026 SIX · theme lấy cảm hứng từ <em>Onii-chan wa Oshimai!</em> của Nekotofu · Made with ❤️ by Mahiro.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.min.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            /* ---------- Đổi theme ---------- */
+            var root = document.documentElement;
+            var toggle = document.getElementById('themeToggle');
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                    root.setAttribute('data-theme', next);
+                    try { localStorage.setItem('theme', next); } catch (e) {}
+                    var metas = document.querySelectorAll('meta[name="theme-color"]');
+                    for (var i = 0; i < metas.length; i++) {
+                        metas[i].setAttribute('content', next === 'dark' ? '#241a33' : '#fff8fc');
+                    }
+                });
+            }
+
+            /* ---------- Thanh tiến trình đọc ---------- */
+            var bar = document.querySelector('.progress');
+            if (bar) {
+                var maxScroll = 0, queued = false;
+                var measure = function () {
+                    maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                };
+                var paint = function () {
+                    queued = false;
+                    var p = maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) : 0;
+                    bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+                };
+                var onScroll = function () {
+                    if (!queued) { queued = true; requestAnimationFrame(paint); }
+                };
+                window.addEventListener('scroll', onScroll, { passive: true });
+                window.addEventListener('resize', function () { measure(); onScroll(); });
+                measure();
+                paint();
+            }
+
+            /* ---------- Card hiện dần khi cuộn ---------- */
+            var cards = document.querySelectorAll('.card');
+            if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in');
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+                cards.forEach(function (c) { io.observe(c); });
+            } else {
+                cards.forEach(function (c) { c.classList.add('in'); });
+            }
+
+            /* ---------- Audio ---------- */
+            if (typeof Plyr === 'undefined') return;
+            new Plyr('#player', {
+                controls: ['play', 'progress', 'current-time'],
+                displayDuration: true,
+                keyboard: { focused: true, global: false },
+                tooltips: { controls: true, seek: true },
+                iconUrl: 'https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.svg'
+            });
+        });
+    </script>
+</body>
+</html>

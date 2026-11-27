@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SIX">
+    <defs>
+        <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffd0e4"/>
+            <stop offset="1" stop-color="#f2679b"/>
+        </linearGradient>
+        <radialGradient id="core" cx="0.4" cy="0.35" r="0.75">
+            <stop offset="0" stop-color="#fff1f7"/>
+            <stop offset="1" stop-color="#ffb4d2"/>
+        </radialGradient>
+    </defs>
+    <rect width="64" height="64" rx="15" fill="#fff3f9"/>
+    <g transform="translate(32 32)">
+        <g fill="url(#petal)" opacity=".95">
+            <ellipse cx="0" cy="-14" rx="7.5" ry="11.5"/>
+            <ellipse cx="0" cy="-14" rx="7.5" ry="11.5" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-14" rx="7.5" ry="11.5" transform="rotate(144)"/>
+            <ellipse cx="0" cy="-14" rx="7.5" ry="11.5" transform="rotate(216)"/>
+            <ellipse cx="0" cy="-14" rx="7.5" ry="11.5" transform="rotate(288)"/>
+        </g>
+        <circle r="5" fill="url(#core)"/>
+        <g stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".7">
+            <line x1="0" y1="-2.4" x2="0" y2="-5.6"/>
+            <line x1="-2.1" y1="1.2" x2="-4.9" y2="2.8"/>
+            <line x1="2.1" y1="1.2" x2="4.9" y2="2.8"/>
+        </g>
+    </g>
+</svg>

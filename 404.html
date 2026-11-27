@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 🌸 — lạc đường rồi</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        font-family: 'Inter', system-ui, sans-serif;
+        color: #4b3a52;
+        background:
+            radial-gradient(900px 520px at 12% -8%, #ffe3f1 0%, rgba(255,227,241,0) 60%),
+            radial-gradient(760px 480px at 92% 8%, #e5edff 0%, rgba(229,237,255,0) 62%),
+            linear-gradient(160deg, #fff8fc 0%, #fdf3ff 45%, #f2f8ff 100%);
+    }
+    .box {
+        max-width: 460px;
+        width: 100%;
+        text-align: center;
+        padding: 38px 26px;
+        border-radius: 26px;
+        background: rgba(255, 255, 255, .7);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, .9);
+        box-shadow: 0 20px 44px -26px rgba(150, 90, 130, .7);
+        position: relative;
+        overflow: hidden;
+    }
+    .box::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 4px;
+        background: linear-gradient(90deg, #ff9ec4, #c9b4ff, #9fd4ff, #ffe6a7);
+    }
+    .code {
+        font-family: 'Baloo 2', cursive;
+        font-size: clamp(4rem, 22vw, 6rem);
+        line-height: 1;
+        margin: 0;
+        background: linear-gradient(100deg, #f2679b, #a77bff 55%, #4aa8ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+    }
+    .kana {
+        margin: 6px 0 0;
+        font-size: .72rem;
+        letter-spacing: .32em;
+        text-transform: uppercase;
+        color: #7d6c86;
+    }
+    p.msg {
+        margin: 18px 0 26px;
+        font-weight: 300;
+        color: #5d4c66;
+    }
+    a.back {
+        display: inline-block;
+        padding: 12px 26px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: .92rem;
+        color: #fff;
+        background: linear-gradient(100deg, #f2679b, #a77bff);
+        box-shadow: 0 12px 24px -16px rgba(242, 103, 155, 1);
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+    a.back:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 26px -14px rgba(242, 103, 155, 1);
+    }
+    a:focus-visible { outline: 2px solid #f2679b; outline-offset: 3px; }
+</style>
+</head>
+<body>
+    <main class="box">
+        <p class="code">404</p>
+        <p class="kana">ページが見つかりません</p>
+        <p class="msg">Trang này đã… hết cứu rồi. Không có em gái nào biến nó thành học sinh cấp 2 được nữa đâu.</p>
+        <a class="back" href="/">Về trang chủ 🌸</a>
+    </main>
+</body>
+</html>
